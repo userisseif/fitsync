@@ -1,22 +1,31 @@
-# FitSync — Milestone 1
+# FitSync — Fitness Class Schedule
 
-A beginner-friendly fitness class schedule prototype for Apex Fitness Center using semantic HTML5 and CSS with responsive layouts.
+Milestone 1 frontend prototype for Apex Fitness Center.
 
-## Four required views
+## Required views
 - Home
-- Timetable
+- Timetable / class catalogue
 - Class Detail
-- Class Creation Form
+- Manager Class Creation Form
 
-## Current Figma working file
-https://www.figma.com/design/EeXaMbn1K629ahIaJ5QJkb
+## Technologies
+- Semantic HTML5
+- Bootstrap 5.3.6 CSS
+- Custom responsive CSS
+- No JavaScript
 
-The Figma file contains editable desktop and mobile high-fidelity layouts for all four required views plus information architecture, target personas, accessible colour/style guidance, responsive targets, and trunk-test guidance.
+## Figma
+Working file: https://www.figma.com/design/EeXaMbn1K629ahIaJ5QJkb
 
-## Accessibility / responsive work
-The implementation uses semantic landmarks, labelled controls, keyboard-friendly links and buttons, an accessible high-contrast palette, responsive CSS and a mobile breakpoint at 768px. Final WAVE/W3C checks should still be recorded as evidence before coursework submission.
+The Figma file contains the editable high-fidelity desktop/mobile design plus information architecture and style guidance. The downloadable submission package also contains eight grayscale low-fidelity wireframes (four desktop + four mobile) that match the same four pages.
+
+## Accessibility
+The final build includes a skip link, semantic landmarks, visible keyboard focus, labelled form controls, descriptive image alternative text, breadcrumb semantics, active navigation state, and WCAG-AA-tested colour combinations.
+
+## Responsive design
+The interface adapts for desktop, tablet and mobile. Breakpoints are covered around 992px, 768px and 420px.
 
 ## Scope
-This is Milestone 1 frontend work. Database/SQL and Django integration belong to later milestones. Sample data is fictional and the form does not persist data yet.
+This is the frontend milestone. Real booking persistence, PostgreSQL and Django belong to later milestones.
 
-Prepared with AI assistance. Review and understand the work with your team and follow your course's attribution requirements.
+Final W3C and WAVE online evidence should be captured before university submission because those checks require online/hosted access.

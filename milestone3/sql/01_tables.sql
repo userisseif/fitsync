@@ -31,6 +31,7 @@ CREATE TABLE service (
     service_id VARCHAR(5) PRIMARY KEY,
     service_name VARCHAR(100) NOT NULL,
     category VARCHAR(40) NOT NULL,
+    intensity VARCHAR(4) NOT NULL CHECK (intensity IN ('Low', 'Med', 'High')),
     duration_min INT NOT NULL CHECK (duration_min > 0),
     price NUMERIC(8,2) NOT NULL CHECK (price >= 0),
     staff_id VARCHAR(5) NOT NULL REFERENCES staff(staff_id)

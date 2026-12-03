@@ -41,3 +41,7 @@ The original 5 tables are `member`, `staff`, `room`, `service`, `booking` (uncha
 - **GitHub (source repository):** https://github.com/userisseif/fitsync
 
 These links do not make the Django website itself publicly accessible. Open it from your computer using the local address above for your presentation.
+
+## Milestone 3 fixes
+
+Intensity is now Low/Med/High in the Service model and live Supabase table. High includes the original Extreme strength training. Timetable allows server-side intensity/instructor filtering plus JavaScript quick search. Django error messages render with Bootstrap danger alerts. Analytics highlights most popular classes including ties. The 3 analytical reports are in sql/DQL.sql. The existing Supabase project has already been migrated; do not rerun the original seed on it. For a fresh install use sql/01_tables.sql and sql/02_data.sql.

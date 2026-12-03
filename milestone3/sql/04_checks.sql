@@ -15,3 +15,5 @@ LEFT JOIN booking b ON b.service_id = cs.service_id AND b.room_id = cs.room_id
  AND b.booking_date = cs.session_date AND b.booking_time = cs.start_time
 GROUP BY s.service_name, cs.session_date, cs.start_time, r.room_name, r.capacity
 ORDER BY cs.session_date DESC, cs.start_time;
+
+SELECT intensity, COUNT(*) AS services FROM service GROUP BY intensity ORDER BY intensity;

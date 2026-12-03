@@ -42,19 +42,19 @@ INSERT INTO room (room_id, room_name, area, capacity) VALUES
     ('R07', 'Recovery Spa Suite', 'Spa Wing', 6),
     ('R08', 'Doctor Clinic', 'Medical Wing', 2);
 
-INSERT INTO service (service_id, service_name, category, duration_min, price, staff_id) VALUES
-    ('S01', 'HIIT Cardio', 'Fitness', 45, 220.00, 'ST01'),
-    ('S02', 'Vinyasa Yoga', 'Yoga', 60, 180.00, 'ST02'),
-    ('S03', 'Power Strength', 'Fitness', 60, 250.00, 'ST03'),
-    ('S04', 'Physiotherapy Assessment', 'Physiotherapy', 45, 450.00, 'ST04'),
-    ('S05', 'Sports Rehab Session', 'Rehab', 60, 400.00, 'ST05'),
-    ('S06', 'Nutrition & Meal Prep Plan', 'Nutrition', 45, 350.00, 'ST06'),
-    ('S07', 'Deep Tissue Massage', 'Massage', 60, 500.00, 'ST07'),
-    ('S08', 'Recovery Spa Session', 'Spa', 60, 550.00, 'ST08'),
-    ('S09', 'Sports Doctor Consultation', 'Medical', 30, 600.00, 'ST09'),
-    ('S10', 'Pilates Mobility', 'Fitness', 50, 220.00, 'ST10'),
-    ('S11', 'Post-Injury Mobility', 'Rehab', 45, 280.00, 'ST05'),
-    ('S12', 'Meal Plan Follow-up', 'Nutrition', 30, 250.00, 'ST06');
+INSERT INTO service (service_id, service_name, category, intensity, duration_min, price, staff_id) VALUES
+    ('S01', 'HIIT Cardio', 'Fitness', 'High', 45, 220.00, 'ST01'),
+    ('S02', 'Vinyasa Yoga', 'Yoga', 'Low', 60, 180.00, 'ST02'),
+    ('S03', 'Power Strength', 'Fitness', 'High', 60, 250.00, 'ST03'),
+    ('S04', 'Physiotherapy Assessment', 'Physiotherapy', 'Low', 45, 450.00, 'ST04'),
+    ('S05', 'Sports Rehab Session', 'Rehab', 'Med', 60, 400.00, 'ST05'),
+    ('S06', 'Nutrition & Meal Prep Plan', 'Nutrition', 'Low', 45, 350.00, 'ST06'),
+    ('S07', 'Deep Tissue Massage', 'Massage', 'Low', 60, 500.00, 'ST07'),
+    ('S08', 'Recovery Spa Session', 'Spa', 'Low', 60, 550.00, 'ST08'),
+    ('S09', 'Sports Doctor Consultation', 'Medical', 'Low', 30, 600.00, 'ST09'),
+    ('S10', 'Pilates Mobility', 'Fitness', 'Med', 50, 220.00, 'ST10'),
+    ('S11', 'Post-Injury Mobility', 'Rehab', 'Low', 45, 280.00, 'ST05'),
+    ('S12', 'Meal Plan Follow-up', 'Nutrition', 'Low', 30, 250.00, 'ST06');
 
 INSERT INTO booking (member_id, service_id, booking_date, booking_time, room_id, status) VALUES
     ('M005', 'S01', '2026-10-01', '18:00', 'R01', 'Completed'),

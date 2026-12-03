@@ -46,6 +46,7 @@ class Service(models.Model):
     service_id = models.CharField(max_length=5, primary_key=True)
     service_name = models.CharField(max_length=100)
     category = models.CharField(max_length=40)
+    intensity = models.CharField(max_length=4, choices=[('Low', 'Low'), ('Med', 'Med'), ('High', 'High')])
     duration_min = models.PositiveIntegerField()
     price = models.DecimalField(max_digits=8, decimal_places=2)
     staff = models.ForeignKey(Staff, on_delete=models.PROTECT, db_column='staff_id', related_name='services')

@@ -41,10 +41,13 @@ def home(request):
 def timetable(request):
     qs = ClassSession.objects.all()
     category = request.GET.get('category', '').strip()
+    intensity = request.GET.get('intensity', '').strip()
     instructor = request.GET.get('instructor', '').strip()
     query = request.GET.get('q', '').strip()
     if category:
         qs = qs.filter(service__category=category)
+    if intensity in ('Low', 'Med', 'High'):
+        qs = qs.filter(service__intensity=intensity)
     if instructor:
         qs = qs.filter(service__staff_id=instructor)
     if query:
@@ -53,7 +56,8 @@ def timetable(request):
         'sessions': _sessions_with_counts(qs.order_by('-session_date', 'start_time')),
         'categories': Service.objects.order_by('category').values_list('category', flat=True).distinct(),
         'instructors': Service.objects.select_related('staff').order_by('staff__staff_name').values('staff_id','staff__staff_name').distinct(),
-        'chosen_category': category, 'chosen_instructor': instructor, 'query': query,
+        'chosen_category': category, 'chosen_instructor': instructor,
+        'chosen_intensity': intensity, 'query': query,
     }
     return render(request, 'schedule/timetable.html', context)
 
@@ -162,10 +166,16 @@ def cancel_booking(request):
 @login_required
 @user_passes_test(is_manager)
 def analytics(request):
-    rows = Service.objects.annotate(
+    rows = list(Service.objects.annotate(
         active_bookings=Count('booking', filter=~Q(booking__status='Cancelled')),
-    ).select_related('staff').order_by('-active_bookings', 'service_name')
-    return render(request, 'schedule/analytics.html', {'rows': rows})
+    ).select_related('staff').order_by('-active_bookings', 'service_name'))
+    most_bookings = rows[0].active_bookings if rows else 0
+    for row in rows:
+        row.is_most_popular = most_bookings > 0 and row.active_bookings == most_bookings
+    return render(request, 'schedule/analytics.html', {
+        'rows': rows, 'most_popular': [r for r in rows if r.is_most_popular],
+        'most_bookings': most_bookings,
+    })
 
 
 @login_required

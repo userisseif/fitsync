@@ -2,6 +2,7 @@ import os
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs, unquote
 from django.core.exceptions import ImproperlyConfigured
+from django.contrib.messages import constants as message_constants
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -20,6 +21,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions', 'django.contrib.messages', 'django.contrib.staticfiles',
     'schedule',
 ]
+MESSAGE_TAGS = {message_constants.ERROR: 'danger'}
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',

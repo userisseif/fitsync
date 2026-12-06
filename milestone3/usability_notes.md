@@ -17,9 +17,16 @@ Notes recorded on 6 December 2026. These notes distinguish observed automated te
 - The local Django web server served the homepage, timetable, CSS and JavaScript successfully over HTTP.
 - Live Supabase was checked independently, reporting 70 bookings, 34 scheduled class sessions, 12 services, an enabled booking-capacity trigger and no recorded overbooked sessions.
 
+## Live Django-Supabase verification completed on 6 December 2026
+- The Django application was connected from Windows to the Supabase session pooler using the private local .env file.
+- Django successfully read 34 class sessions, 70 bookings, 12 services, and 3 HIIT class sessions from the live PostgreSQL database.
+- Django system checks passed with no issues. The standard Django authentication and session migrations applied successfully to the PostgreSQL database.
+- The live website returned HTTP 200 for the homepage, timetable, and login page. The timetable displayed HIIT, Yoga and Strength classes.
+- Unauthenticated requests to manager pages redirected to the login page (HTTP 302).
+
 ## What has NOT been verified yet
-- The Django application has **not** been connected directly to live Supabase for a full end-to-end test: the local DATABASE_URL is not configured.
-- The test-client checks were performed using SQLite. A successful SQLite test does not prove PostgreSQL-specific triggers, migrations, or production connectivity work.
+- The test-client booking, cancellation and manager class-creation tests were performed against temporary SQLite data. These write actions have not been repeated on the live PostgreSQL database.
+- A manager account had not yet been created as of the final live check; manager-only live workflows remain unverified.
 - No independently observed peer think-aloud session has been recorded yet. Do not describe the automated smoke test as a peer usability study.
 - Formal WAVE/W3C audit, physical-phone testing and a current zero-error DevTools-console audit have not been verified.
 

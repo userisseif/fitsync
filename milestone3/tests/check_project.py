@@ -40,3 +40,32 @@ if __name__ == '__main__':
     test_dynamic_templates()
     test_manager_permissions()
     print('Project structure checks passed. Database integration requires PostgreSQL and Django.')
+
+
+def test_milestone3_fixes():
+    settings = (ROOT / 'fitsync' / 'settings.py').read_text()
+    models = (ROOT / 'schedule' / 'models.py').read_text()
+    views = (ROOT / 'schedule' / 'views.py').read_text()
+    timetable = (ROOT / 'schedule' / 'templates' / 'schedule' / 'timetable.html').read_text()
+    analytics = (ROOT / 'schedule' / 'templates' / 'schedule' / 'analytics.html').read_text()
+    base = (ROOT / 'schedule' / 'templates' / 'schedule' / 'base.html').read_text()
+    script = (ROOT / 'schedule' / 'static' / 'schedule' / 'app.js').read_text()
+    ddl = (ROOT / 'sql' / '01_tables.sql').read_text()
+    dql = (ROOT / 'sql' / 'DQL.sql').read_text()
+    assert "MESSAGE_TAGS = {message_constants.ERROR: 'danger'}" in settings
+    assert 'intensity = models.CharField' in models
+    assert "service__intensity=intensity" in views
+    assert 'name="intensity"' in timetable
+    assert 'data-session-row' in timetable
+    assert 'get_intensity_display' in timetable
+    assert 'most_popular' in views and 'most-popular' in analytics
+    assert "schedule/app.js" in base and "addEventListener('input'" in script
+    assert 'intensity VARCHAR(4) NOT NULL' in ddl
+    assert len(re.findall(r'(?m)^SELECT ', dql)) == 3
+    assert "s.intensity = 'High'" in dql
+    assert (ROOT / 'sql' / '05_add_intensity_to_existing_db.sql').exists()
+
+
+if __name__ == '__main__':
+    test_milestone3_fixes()
+    print('Milestone 3 fixes checks passed.')

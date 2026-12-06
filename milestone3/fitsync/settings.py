@@ -46,7 +46,6 @@ TEMPLATES = [{
 }]
 WSGI_APPLICATION = 'fitsync.wsgi.application'
 
-# PostgreSQL is required: the original Milestone 2 tables are reused unchanged.
 url = os.getenv('DATABASE_URL', '')
 if not url:
     raise ImproperlyConfigured('Set DATABASE_URL to your PostgreSQL/Supabase connection string.')

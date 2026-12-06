@@ -36,4 +36,5 @@ LEFT JOIN booking b ON b.room_id = cs.room_id
   AND b.service_id = cs.service_id
   AND b.booking_date = cs.session_date AND b.booking_time = cs.start_time
 GROUP BY r.room_id, r.room_name
+HAVING COUNT(DISTINCT cs.id) >= 2
 ORDER BY active_bookings DESC, r.room_name;

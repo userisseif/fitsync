@@ -62,6 +62,7 @@ def test_milestone3_fixes():
     assert "schedule/app.js" in base and "addEventListener('input'" in script
     assert 'intensity VARCHAR(4) NOT NULL' in ddl
     assert len(re.findall(r'(?m)^SELECT ', dql)) == 3
+    assert 'HAVING COUNT(DISTINCT cs.id) >= 2' in dql
     assert "s.intensity = 'High'" in dql
     assert (ROOT / 'sql' / '05_add_intensity_to_existing_db.sql').exists()
 

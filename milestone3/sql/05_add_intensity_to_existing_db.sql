@@ -1,4 +1,3 @@
--- One-time schema update already applied to the existing FitSync Supabase project.
 ALTER TABLE fitsync.service ADD COLUMN IF NOT EXISTS intensity VARCHAR(4);
 UPDATE fitsync.service SET intensity=CASE service_id
 WHEN 'S01' THEN 'High' WHEN 'S02' THEN 'Low' WHEN 'S03' THEN 'High'

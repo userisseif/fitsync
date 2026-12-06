@@ -160,7 +160,7 @@ def book_class(request):
                     member=member,
                     service=session.service,
                     booking_date=session.session_date,
-                    start_time=session.start_time,
+                    booking_time=session.start_time,
                     room=session.room,
                     status='Confirmed'
                 )

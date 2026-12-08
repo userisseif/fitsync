@@ -24,6 +24,15 @@ def add_booking_counts(sessions):
     return sessions
 
 
+def session_has_bookings(session):
+    return Booking.objects.filter(
+        service_id=session.service_id,
+        room_id=session.room_id,
+        booking_date=session.session_date,
+        booking_time=session.start_time
+    ).exists()
+
+
 def home(request):
     sessions = ClassSession.objects.select_related('service__staff', 'room').order_by('-session_date', '-start_time')[:6]
     return render(request, 'schedule/home.html', {
@@ -84,7 +93,8 @@ def class_detail(request, session_id):
     return render(request, 'schedule/detail.html', {
         'session': session,
         'attendees': attendees,
-        'session_member_options': members
+        'session_member_options': members,
+        'has_booking_history': session_has_bookings(session) if is_manager(request.user) else False
     })
 
 
@@ -110,6 +120,68 @@ def create_class(request):
         except IntegrityError:
             form.add_error(None, 'That session already exists.')
     return render(request, 'schedule/create.html', {'form': form})
+
+
+@login_required
+@user_passes_test(is_manager)
+def edit_class(request, session_id):
+    session = get_object_or_404(ClassSession, pk=session_id)
+    if session_has_bookings(session):
+        messages.error(request, 'This class has booking history and cannot be edited.')
+        return redirect('class_detail', session_id=session_id)
+
+    form = ClassSessionForm(request.POST or None, session=session)
+    if request.method == 'POST' and form.is_valid():
+        try:
+            with transaction.atomic():
+                session = ClassSession.objects.select_for_update().get(pk=session_id)
+                if session_has_bookings(session):
+                    messages.error(request, 'This class now has bookings and cannot be edited.')
+                    return redirect('class_detail', session_id=session_id)
+                Room.objects.select_for_update().get(pk=form.cleaned_data['room'].pk)
+                form.full_clean()
+                if form.errors:
+                    return render(request, 'schedule/create.html', {
+                        'form': form, 'editing': True, 'session': session
+                    })
+                session.service = form.cleaned_data['service']
+                session.room = form.cleaned_data['room']
+                session.session_date = form.cleaned_data['session_date']
+                session.start_time = form.cleaned_data['start_time']
+                session.save(update_fields=['service', 'room', 'session_date', 'start_time'])
+            messages.success(request, 'Class updated successfully.')
+            return redirect('class_detail', session_id=session_id)
+        except (ClassSession.DoesNotExist, IntegrityError):
+            form.add_error(None, 'Unable to update that session. Please try again.')
+    return render(request, 'schedule/create.html', {
+        'form': form, 'editing': True, 'session': session
+    })
+
+
+@login_required
+@user_passes_test(is_manager)
+def delete_class(request, session_id):
+    session = get_object_or_404(ClassSession.objects.select_related('service', 'room'), pk=session_id)
+    if request.method == 'POST':
+        try:
+            with transaction.atomic():
+                session = ClassSession.objects.select_for_update().get(pk=session_id)
+                if session_has_bookings(session):
+                    messages.error(request, 'This class has booking history and cannot be deleted.')
+                    return redirect('class_detail', session_id=session_id)
+                session.delete()
+            messages.success(request, 'Class deleted successfully.')
+            return redirect('timetable')
+        except ClassSession.DoesNotExist:
+            messages.error(request, 'That class no longer exists.')
+            return redirect('timetable')
+        except IntegrityError:
+            messages.error(request, 'This class cannot be deleted because it is in use.')
+            return redirect('class_detail', session_id=session_id)
+    return render(request, 'schedule/delete.html', {
+        'session': session,
+        'has_booking_history': session_has_bookings(session)
+    })
 
 
 @login_required

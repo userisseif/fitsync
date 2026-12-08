@@ -1,0 +1,19 @@
+{% extends 'schedule/base.html' %}
+{% block title %}Delete Class{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="eyebrow">MANAGER DASHBOARD</span><h1>Delete a <span>class?</span></h1><p>Review the details before removing this scheduled session.</p></div></section>
+<section class="section-block"><div class="container"><div class="form-shell">
+<h2 class="h4">{{ session.service.service_name }}</h2>
+<p>{{ session.session_date|date:'j F Y' }} at {{ session.start_time|time:'H:i' }} · {{ session.room.room_name }}</p>
+{% if has_booking_history %}
+<div class="alert alert-warning" role="alert">This class has booking history and cannot be deleted.</div>
+<a href="{% url 'class_detail' session.id %}" class="btn btn-outline-dark">Back to class</a>
+{% else %}
+<div class="alert alert-warning" role="alert">This permanently removes the session. It cannot be undone.</div>
+<form method="post">{% csrf_token %}
+<button class="btn btn-danger" type="submit">Yes, delete class</button>
+<a href="{% url 'class_detail' session.id %}" class="btn btn-outline-dark ms-2">Keep class</a>
+</form>
+{% endif %}
+</div></div></section>
+{% endblock %}

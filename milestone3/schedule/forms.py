@@ -1,7 +1,6 @@
 from datetime import datetime, timedelta
 from django import forms
 from django.core.exceptions import ValidationError
-from django.utils import timezone
 from .models import ClassSession, Member, Room, Service
 
 class BootstrapForm(forms.Form):
@@ -12,6 +11,17 @@ class BootstrapForm(forms.Form):
 
 
 class ClassSessionForm(BootstrapForm):
+    def __init__(self, *args, session=None, **kwargs):
+        self.session = session
+        if session is not None and (not args or args[0] is None) and 'initial' not in kwargs:
+            kwargs['initial'] = {
+                'service': session.service_id,
+                'room': session.room_id,
+                'session_date': session.session_date,
+                'start_time': session.start_time,
+            }
+        super().__init__(*args, **kwargs)
+
     service = forms.ModelChoiceField(queryset=Service.objects.all().order_by('service_name'))
     room = forms.ModelChoiceField(queryset=Room.objects.all().order_by('room_name'))
     session_date = forms.DateField(widget=forms.DateInput(attrs={'type': 'date'}))
@@ -28,6 +38,8 @@ class ClassSessionForm(BootstrapForm):
         target_start = datetime.combine(day, start)
         target_end = target_start + timedelta(minutes=service.duration_min)
         other_sessions = ClassSession.objects.select_related('service').filter(session_date=day, room=room)
+        if self.session is not None:
+            other_sessions = other_sessions.exclude(pk=self.session.pk)
         for other in other_sessions:
             other_start = datetime.combine(day, other.start_time)
             other_end = other_start + timedelta(minutes=other.service.duration_min)

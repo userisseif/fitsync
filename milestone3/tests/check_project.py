@@ -26,11 +26,14 @@ def test_dynamic_templates():
     assert '{% for b in records %}' in (folder / 'booking_records.html').read_text()
     assert '{% csrf_token %}' in (folder / 'create.html').read_text()
     assert 'session.service.staff' in (folder / 'detail.html').read_text()
+    assert (folder / 'delete.html').exists()
+    assert "'edit_class'" in (ROOT / 'schedule' / 'urls.py').read_text()
+    assert "'delete_class'" in (ROOT / 'schedule' / 'urls.py').read_text()
 
 
 def test_manager_permissions():
     views = (ROOT / 'schedule' / 'views.py').read_text()
-    for fn in ['create_class', 'book_class', 'cancel_booking', 'analytics', 'booking_records']:
+    for fn in ['create_class', 'edit_class', 'delete_class', 'book_class', 'cancel_booking', 'analytics', 'booking_records']:
         assert re.search(r'@login_required\s+@user_passes_test\(is_manager\)\s+(?:@require_POST\s+)?def '+fn+r'\(', views)
 
 

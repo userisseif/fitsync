@@ -44,3 +44,10 @@ Retest outcome: ____________________________________________________
 
 ## Accessibility inspection items
 Review keyboard-only navigation, visible focus, labelled form controls, heading order, alt text, color contrast, mobile layout, and status/error messages. Record each actual finding and fix. Automated code checks alone are not a substitute for an accessibility assessment.
+
+## CRUD extension added on 8 December 2026
+- Manager-only Edit Class and Delete Class pages were added for scheduled sessions.
+- Changes are guarded with CSRF and server-side validation.
+- Sessions with any booking history, including cancelled bookings, cannot be edited or deleted.
+- This policy avoids altering historical booking records.
+- A separate CRUD test script is included and configured to use temporary in-memory SQLite. It was not executed in this workspace because Django is unavailable here. No live Supabase bookings or sessions were changed to test CRUD.

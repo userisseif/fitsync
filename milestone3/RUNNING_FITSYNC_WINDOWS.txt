@@ -1,0 +1,37 @@
+FitSync - local setup and final submission reference
+
+The README.md intentionally contains only the GitHub and Supabase links.
+
+Windows setup (Python 3.13 recommended):
+1. Extract this ZIP into a folder.
+2. Copy .env.example to .env in the same folder as manage.py.
+3. Fill DATABASE_URL with your own Supabase PostgreSQL connection string and use a private DJANGO_SECRET_KEY.
+   Never commit or submit your .env file or your database password.
+4. Double-click SETUP_ONCE_WINDOWS.bat to install requirements and set up a manager login.
+5. Double-click START_FITSYNC_WINDOWS.bat to launch the website.
+6. Open http://127.0.0.1:8000/ and /timetable/ in your browser.
+7. Manager login: http://127.0.0.1:8000/login/ ; check bookings, analytics, and create class.
+
+Optional structural check from CMD in this folder:
+  set PYTHONUTF8=1
+  .venv\Scripts\python.exe tests\check_project.py
+
+Database caution: the included SQL/DDL.sql and SQL/01_tables.sql DROP existing tables.
+These are coursework reference/setup scripts; DO NOT rerun them against your populated live Supabase project.
+The live application should use an existing database with a proper connection string.
+
+The SQL scripts and Django models are separate: five original normalized Milestone 2 tables,
+plus class_session for the Milestone 3 scheduling extension.
+
+This archive does not contain live database passwords or a preconfigured .env file.
+The online Supabase dashboard is not publicly accessible merely because its URL is listed.
+
+Manager CRUD demonstration:
+1. Log in with a manager account and create a new session without bookings.
+2. Open its details and choose Edit class to change date, time, room or service.
+3. Open Delete class, review the confirmation and choose Yes, delete class.
+4. Existing sessions with any booking history cannot be edited or deleted, including cancelled bookings.
+5. This restriction protects the current Supabase booking data.
+
+Optional isolated CRUD test (uses temporary SQLite, NOT your live Supabase data):
+  .venv\Scripts\python.exe tests\check_crud.py
